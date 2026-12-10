@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>O impacto · Tecelagem da Alma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0908;--panel:#131110;--tx:#ece5d8;--soft:#b3a999;--gold:#cfa96a;--edge:#ffffff2b;--serif:"Cormorant Garamond",Georgia,serif;--sans:Jost,Futura,sans-serif;color-scheme:dark}
+html.light{--bg:#f6f1e8;--panel:#fffdf8;--tx:#1d1914;--soft:#5d554a;--gold:#7d5c22;--edge:#0000002b;color-scheme:light}
+html.bw{--gold:#c9c9c9}html.bw.light{--gold:#444}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{font:300 18px/1.6 var(--sans);color:var(--tx);-webkit-font-smoothing:antialiased;text-align:center}
+html:not([lang=en]) .en,html[lang=en] .pt{display:none!important}
+a{color:inherit}:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+[hidden]{display:none!important}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 20px}
+.chip{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--edge);background:var(--panel);color:var(--tx);font:300 .95rem var(--sans);letter-spacing:.04em;cursor:pointer;text-decoration:none}
+.chip[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.tools{display:flex;gap:8px}
+h1{font:300 clamp(2.2rem,5.5vw,4rem)/1.08 var(--serif);padding:28px 20px 6px;text-wrap:balance}
+.sub{color:var(--soft);padding:0 20px;text-wrap:balance}
+.tempos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:26px 16px 0}
+.palco{position:relative;width:min(520px,92vw,46vh);aspect-ratio:1;margin:16px auto 0;min-width:260px}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+#fios{pointer-events:none}
+.cartao{max-width:38em;margin:0 auto;padding:18px 22px 0;animation:ent .6s ease both}
+@keyframes ent{from{opacity:0;transform:translateY(14px)}}
+.num{font:300 clamp(3.6rem,12vw,6.5rem)/1 var(--serif);color:var(--gold);font-variant-numeric:lining-nums}
+.leg{font-weight:200;font-size:1.35rem}
+blockquote{font:italic 300 clamp(1.35rem,2.6vw,1.8rem)/1.45 var(--serif);margin:34px auto 0;text-wrap:balance}
+cite{display:block;margin-top:14px;font:300 .85rem var(--sans);letter-spacing:.08em;color:var(--soft)}
+.nota{color:var(--soft);font-size:.9rem;padding:10px 20px 0}
+.seguir{margin:34px auto 0}
+.fim{padding:34px 20px 0;animation:ent 1s ease .8s both}
+.fim p{font:300 clamp(1.5rem,3vw,2.1rem)/1.4 var(--serif);color:var(--gold);max-width:24em;margin:0 auto 24px;text-wrap:balance}
+.fim .chip{margin:4px}
+footer{max-width:40em;margin:56px auto 0;padding:26px 20px 50px;border-top:1px solid var(--edge);font-size:.95rem;color:var(--soft)}
+footer b{font-weight:400;color:var(--tx)}
+footer small{display:block;margin-top:16px;font-size:.8rem}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+<a class="chip" href="index.html#oms">← <span class="pt">Voltar ao site</span><span class="en" lang="en-GB">Back to the site</span></a>
+<div class="tools"><button class="chip" id="lang">EN</button><button class="chip" id="theme" aria-label="Fundo preto ou branco" aria-pressed="false">◐</button><button class="chip" id="mono" aria-label="Preto e branco" aria-pressed="false">P&amp;B</button></div>
+</header>
+<main>
+<h1><span class="pt">Cada ponto é uma pessoa.</span><span class="en" lang="en-GB">Every dot is a person.</span></h1>
+<p class="sub"><span class="pt">Pessoas diferentes, idades diferentes, histórias diferentes. Escolha um tempo.</span><span class="en" lang="en-GB">Different people, different ages, different stories. Choose a length of time.</span></p>
+<div class="tempos" role="group" aria-label="Tempo"><button class="chip t" data-i="0" aria-pressed="false"><span class="pt">43 s</span><span class="en" lang="en-GB">43 s</span></button><button class="chip t" data-i="1" aria-pressed="false"><span class="pt">1 minuto</span><span class="en" lang="en-GB">1 minute</span></button><button class="chip t" data-i="2" aria-pressed="false"><span class="pt">1 hora</span><span class="en" lang="en-GB">1 hour</span></button><button class="chip t" data-i="3" aria-pressed="false"><span class="pt">1 dia</span><span class="en" lang="en-GB">1 day</span></button><button class="chip t" data-i="4" aria-pressed="false"><span class="pt">1 semana</span><span class="en" lang="en-GB">1 week</span></button><button class="chip t" data-i="5" aria-pressed="false"><span class="pt">1 mês</span><span class="en" lang="en-GB">1 month</span></button><button class="chip t" data-i="6" aria-pressed="false"><span class="pt">1 ano</span><span class="en" lang="en-GB">1 year</span></button></div>
+<div class="palco"><canvas id="esfera" role="img" aria-label="Esfera de pontos coloridos: cada ponto é uma pessoa"></canvas><canvas id="fios" aria-hidden="true"></canvas></div>
+<div aria-live="polite"><article class="cartao" data-i="0" hidden><p class="num"><span class="pt">1</span><span class="en" lang="en-GB">1</span></p><p class="leg"><span class="pt">pessoa a cada 43 segundos</span><span class="en" lang="en-GB">person every 43 seconds</span></p><blockquote><span class="pt">Mas sua vida é insubstituível.</span><span class="en" lang="en-GB">But your life is irreplaceable.</span><cite><span class="pt">Johnathan Alves · Capítulo IX</span><span class="en" lang="en-GB">Johnathan Alves · Chapter IX</span></cite></blockquote></article><article class="cartao" data-i="1" hidden><p class="num"><span class="pt">1 a 2</span><span class="en" lang="en-GB">1 to 2</span></p><p class="leg"><span class="pt">pessoas em um minuto</span><span class="en" lang="en-GB">people in one minute</span></p><blockquote><span class="pt">Esse caminho quase nunca se atravessa sozinho: ele começa quando alguém escuta, quando alguém permanece ao lado, quando você se permite pedir ajuda.</span><span class="en" lang="en-GB">This path is almost never crossed alone: it begins when someone listens, when someone stays by your side, when you allow yourself to ask for help.</span><cite><span class="pt">Fernando Segredo · Capítulo III</span><span class="en" lang="en-GB">Fernando Segredo · Chapter III</span></cite></blockquote></article><article class="cartao" data-i="2" hidden><p class="num"><span class="pt">84</span><span class="en" lang="en-GB">84</span></p><p class="leg"><span class="pt">pessoas em uma hora</span><span class="en" lang="en-GB">people in one hour</span></p><blockquote><span class="pt">Cada gesto de amor, cada vínculo saudável, cada espaço de escuta verdadeira são pontos de reconstrução na tapeçaria da alma.</span><span class="en" lang="en-GB">Every act of love, every healthy bond, every space of true listening is a point of repair in the tapestry of the soul.</span><cite><span class="pt">Sâmela Andrade · Capítulo V</span><span class="en" lang="en-GB">Sâmela Andrade · Chapter V</span></cite></blockquote></article><article class="cartao" data-i="3" hidden><p class="num"><span class="pt">2.000</span><span class="en" lang="en-GB">2,000</span></p><p class="leg"><span class="pt">pessoas em um dia</span><span class="en" lang="en-GB">people in one day</span></p><blockquote><span class="pt">Um gesto de bondade, uma conversa sincera, a simples presença, podem ser o farol que alguém precisa para encontrar o caminho de volta.</span><span class="en" lang="en-GB">A kind gesture, an honest conversation, simply being there, can be the lighthouse someone needs to find the way back.</span><cite><span class="pt">Leonardo Santos · Capítulo VII</span><span class="en" lang="en-GB">Leonardo Santos · Chapter VII</span></cite></blockquote></article><article class="cartao" data-i="4" hidden><p class="num"><span class="pt">14.000</span><span class="en" lang="en-GB">14,000</span></p><p class="leg"><span class="pt">pessoas em uma semana</span><span class="en" lang="en-GB">people in one week</span></p><blockquote><span class="pt">O tecido da alma, por mais rasgado que esteja, pode ser costurado com novos fios de amor, pertencimento e esperança.</span><span class="en" lang="en-GB">The fabric of the soul, however torn, can be stitched with new threads of love, belonging and hope.</span><cite><span class="pt">Sâmela Andrade · Capítulo V</span><span class="en" lang="en-GB">Sâmela Andrade · Chapter V</span></cite></blockquote></article><article class="cartao" data-i="5" hidden><p class="num"><span class="pt">62.000</span><span class="en" lang="en-GB">62,000</span></p><p class="leg"><span class="pt">pessoas em um mês</span><span class="en" lang="en-GB">people in one month</span></p><blockquote><span class="pt">Se você está lendo este livro e sente o peso da escuridão, saiba que existe luz.</span><span class="en" lang="en-GB">If you are reading this book and feel the weight of darkness, know that there is light.</span><cite><span class="pt">Leonardo Santos · Capítulo VII</span><span class="en" lang="en-GB">Leonardo Santos · Chapter VII</span></cite></blockquote></article><article class="cartao" data-i="6" hidden><p class="num"><span class="pt">+740 mil</span><span class="en" lang="en-GB">740,000+</span></p><p class="leg"><span class="pt">pessoas em um ano</span><span class="en" lang="en-GB">people in one year</span></p><blockquote><span class="pt">Este fio sem novelo os levará a uma tecelagem, onde a alma é o espelho da vida. E a vida, o elemento essencial desta rede de apoio.</span><span class="en" lang="en-GB">This thread with no skein will lead you to a weaving, where the soul is the mirror of life. And life, the essential element of this support network.</span><cite><span class="pt">Dissandro Santos · Capítulo XIII</span><span class="en" lang="en-GB">Dissandro Santos · Chapter XIII</span></cite></blockquote></article></div>
+<button class="chip seguir" id="seguir"><span class="pt">Continuar</span><span class="en" lang="en-GB">Continue</span> →</button>
+<div class="fim" id="fim" hidden>
+<p><span class="pt">Com ajuda no tempo certo, o suicídio pode ser prevenido.</span><span class="en" lang="en-GB">With timely help, suicide can be prevented.</span></p>
+<a class="chip" href="index.html#oms"><span class="pt">Voltar ao site</span><span class="en" lang="en-GB">Back to the site</span></a><a class="chip" href="poesias.html"><span class="pt">Ler as poesias</span><span class="en" lang="en-GB">Read the poems</span></a>
+</div>
+</main>
+<footer>
+<span class="pt">Precisa conversar? <b>CVV: 188</b> (Brasil, 24 horas, gratuito) · <b>Samaritans: 116 123</b> (Reino Unido e Irlanda).</span><span class="en" lang="en-GB">Need to talk? <b>CVV: 188</b> (Brazil, 24 hours, free) · <b>Samaritans: 116 123</b> (UK and Ireland).</span>
+<small><span class="pt">Fonte: Organização Mundial da Saúde, mais de 740 mil mortes por suicídio por ano. Os outros tempos são uma divisão desse total (médias aproximadas). As cores não representam dados.</span><span class="en" lang="en-GB">Source: World Health Organization, more than 740,000 deaths by suicide a year. The other periods divide that total (approximate averages). Colours do not represent data.</span> · <a href="https://www.who.int/news-room/fact-sheets/detail/suicide" target="_blank" rel="noopener">who.int</a></small>
+</footer>
+<script>
+const N=[1, 2, 84, 2027, 14192, 61667, 740000],root=document.documentElement,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const mem={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
+const parado=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv=$('#esfera'),cx=cv.getContext('2d'),fv=$('#fios'),fx=fv.getContext('2d');
+let atual=0,ang=0,t0=0,quadro=0,W=0,arrasto=null;
+const cores=()=>{const l=root.classList.contains('light');if(root.classList.contains('bw'))return l?['#222','#444','#666','#888','#555','#333']:['#fff','#ddd','#bbb','#999','#ccc','#eee'];
+ return l?['#9a742c','#4a62b8','#3f7d55','#1f7f72','#b9533c','#7c52a8']:['#e0c58f','#9db0f0','#8fc79a','#79d3c0','#f09a85','#cba6ee']};
+const sorte=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+function medir(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=Math.round(r.width*d);for(const c of[cv,fv]){c.width=c.height=W}}
+// ponto i de n numa esfera (espiral de Fibonacci)
+function pos(i,n,a){if(n===1)return[0,0,1];if(n===2)return[i?.13:-.13,0,1];
+ const y=1-2*(i+.5)/n,r=Math.sqrt(1-y*y),t=i*2.399963+a;return[Math.cos(t)*r,y,Math.sin(t)*r]}
+function desenhar(frac){const n=N[atual],mostra=Math.max(1,Math.floor(n*frac)),pal=cores(),R=W*.47,c=W/2;
+ cx.clearRect(0,0,W,W);
+ if(n<=2500){const tam=n===1?W*.032:n===2?W*.028:n<100?W*.013:W*.0042;
+  for(let i=0;i<mostra;i++){const[x,y,z]=pos(i,n,ang);cx.globalAlpha=(n<=2?1:.3+.7*(z+1)/2)*(n===2&&i?.55:1);cx.fillStyle=pal[Math.floor(sorte(i)*6)];
+   cx.beginPath();cx.arc(c+x*R,c+y*R,tam*(.75+.25*(z+1)/2),0,7);cx.fill();
+   if(n<=2){cx.globalAlpha*=.14;cx.beginPath();cx.arc(c+x*R,c+y*R,tam*3,0,7);cx.fill()}}
+  cx.globalAlpha=1;return}
+ // muitos pontos: pinta direto nos pixels, um por pessoa
+ const vivas=root.classList.contains('bw')?pal:root.classList.contains('light')?['#a86f00','#1d3fd0','#0b8a3a','#007f8c','#d23a14','#8a1fc4']:['#ffc233','#4f7dff','#35e06a','#17e0d0','#ff5a3c','#c95cff'];
+ const img=cx.createImageData(W,W),d=img.data,rgb=vivas.map(h=>{h=h.length===4?h.replace(/\w/g,'$&$&'):h;return[1,3,5].map(k=>parseInt(h.substr(k,2),16))});
+ const s=n<20000?Math.max(2,Math.round(W/330)):n<100000?Math.max(2,Math.round(W/460)):2,passo=n/mostra;
+ for(let k=0;k<mostra;k++){const i=passo>1?Math.floor(k*passo):k,[x,y,z]=pos(i,n,ang),j=sorte(i),cor=rgb[Math.floor(j*6)],al=Math.round(255*(.28+.72*(z+1)/2));
+  const px=Math.round(c+x*R),py=Math.round(c+y*R);
+  for(let a=0;a<s;a++)for(let b=0;b<s;b++){const o=((py+b)*W+px+a)*4;if(d[o+3]<al){d[o]=cor[0];d[o+1]=cor[1];d[o+2]=cor[2];d[o+3]=al}}}
+ cx.putImageData(img,0,0)}
+// no último passo os pontos se ligam em fios
+function tecer(p){fx.clearRect(0,0,W,W);if(atual!==N.length-1)return;const R=W*.47,c=W/2;
+ fx.strokeStyle=root.classList.contains('light')?'#4a3208':'#fff1cf';fx.lineWidth=Math.max(1.5,W/420);fx.shadowColor=root.classList.contains('light')?'#fff':'#000';fx.shadowBlur=W/130;
+ for(let k=0;k<26;k++){const a=sorte(k+9)*6.283,b=a+1.6+sorte(k+40)*3,x1=c+Math.cos(a)*R,y1=c+Math.sin(a)*R,x2=c+Math.cos(b)*R,y2=c+Math.sin(b)*R;
+  const q=Math.min(1,Math.max(0,p*1.6-k/45));if(!q)continue;const mx=c+(sorte(k+70)-.5)*R,my=c+(sorte(k+90)-.5)*R;
+  fx.globalAlpha=.9;fx.beginPath();fx.moveTo(x1,y1);
+  for(let s=1;s<=30*q;s++){const u=s/30,v=1-u;fx.lineTo(v*v*x1+2*v*u*mx+u*u*x2,v*v*y1+2*v*u*my+u*u*y2)}fx.stroke()}
+ fx.globalAlpha=1}
+function girar(agora){const idade=(agora-t0)/1000,n=N[atual],frac=parado?1:Math.min(1,idade/(n<100?1.2:2.2));
+ const gira=!parado&&n>2&&n<=20000&&!arrasto;if(gira)ang+=.0022;
+ if(frac<1||gira)desenhar(1-Math.pow(1-frac,3));
+ if(atual===N.length-1&&!parado&&idade<5)tecer(Math.max(0,idade-2)/2.5);
+ if(frac<1||gira||(atual===N.length-1&&idade<5))quadro=requestAnimationFrame(girar);else{desenhar(1);tecer(1)}}
+function ir(i){atual=i;cancelAnimationFrame(quadro);t0=performance.now();ang=0;
+ $$('.t').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));$$('.cartao').forEach(a=>a.hidden=+a.dataset.i!==i);
+ const fim=i===N.length-1;cv.style.opacity=fim?.82:1;$('#fim').hidden=!fim;$('#seguir').hidden=fim;fx.clearRect(0,0,W,W);desenhar(parado?1:0);quadro=requestAnimationFrame(girar);
+ // se o navegador pausar a animação (aba escondida), o desenho aparece inteiro
+ setTimeout(()=>{if(atual===i){desenhar(1);tecer(1)}},5200)}
+const ver=()=>$('.tempos').scrollIntoView({behavior:parado?'auto':'smooth'});
+$$('.t').forEach(b=>b.onclick=()=>{ir(+b.dataset.i);ver()});
+$('#seguir').onclick=()=>{ir(atual+1);ver()};
+cv.onpointerdown=e=>{arrasto=e.clientX;cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(arrasto==null)return;ang-=(e.clientX-arrasto)/200;arrasto=e.clientX;desenhar(1)};
+cv.onpointerup=cv.onpointercancel=()=>{arrasto=null;cancelAnimationFrame(quadro);quadro=requestAnimationFrame(girar)};
+addEventListener('resize',()=>{medir();desenhar(1);tecer(1)});
+const lang=l=>{root.lang=l==='en'?'en':'pt-BR';$('#lang').textContent=l==='en'?'PT':'EN';mem.set('lang',l)};
+const flag=(id,c,on)=>{root.classList.toggle(c,on);$(id).setAttribute('aria-pressed',on);mem.set(c,on?'1':'')};
+$('#lang').onclick=()=>lang(root.lang==='en'?'pt':'en');
+$('#theme').onclick=()=>{flag('#theme','light',!root.classList.contains('light'));desenhar(1);tecer(1)};
+$('#mono').onclick=()=>{flag('#mono','bw',!root.classList.contains('bw'));desenhar(1);tecer(1)};
+flag('#theme','light',!!mem.get('light'));flag('#mono','bw',!!mem.get('bw'));lang(mem.get('lang')||'pt');
+medir();ir(0);
+</script>
+</body>
+</html>
