@@ -287,6 +287,23 @@ footer.site{padding-bottom:130px}
 @media (max-width:520px){.dock{gap:8px}.ctl button{width:32px}.ctl button.main{width:42px}.arte-ctl button{width:48px}.arte-ctl button.main{width:56px}}
 .poster .p-top{aspect-ratio:auto}
 .poster.limpa .p-top{display:none}.poster.limpa .p-head{padding-top:12cqw;margin-top:0}
+.oms .wrap{text-align:center}
+.oms .over{display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:clamp(36px,5vw,60px)}
+.oms .over::before,.oms .over::after{content:"";width:clamp(28px,7vw,88px);height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.oms .over::after{transform:scaleX(-1)}
+.oms .fatos{gap:0}
+.oms .fatos p{margin:0;padding:8px clamp(16px,2.5vw,36px);position:relative}
+.oms .fatos p+p::before{content:"";position:absolute;left:0;top:8%;bottom:8%;width:1px;background:linear-gradient(transparent,color-mix(in srgb,var(--gold) 45%,transparent),transparent)}
+.oms .fatos b{font:300 clamp(3.4rem,7vw,5.8rem)/1 var(--serif);font-variant-numeric:lining-nums;letter-spacing:-.01em;white-space:nowrap;margin-bottom:22px}
+.oms .fatos b i{font-style:normal;font-size:.46em;letter-spacing:.02em;opacity:.85}
+.oms .fatos p>span,.oms .fatos p{color:var(--soft);font-size:1rem;line-height:1.65;text-wrap:balance}
+.oms .fatos p>span.pt,.oms .fatos p>span.en{max-width:22ch;margin-inline:auto}
+.oms .fatos p:last-child b i{font-size:.66em}
+.oms .esperanca{font:italic 300 clamp(1.4rem,2.5vw,2rem)/1.4 var(--serif);color:var(--tx);margin:clamp(44px,6vw,72px) auto 0;max-width:30em;text-wrap:balance}
+.oms .esperanca::before{content:"";display:block;width:1px;height:44px;margin:0 auto 22px;background:linear-gradient(transparent,var(--gold))}
+.oms .fonte{display:block;margin-top:28px;font-size:.74rem;line-height:1.7;color:var(--soft);opacity:.8;text-wrap:balance}
+.oms .fonte a{color:var(--gold);text-underline-offset:3px}
+@media(max-width:760px){.oms .fatos p{padding:30px 0}.oms .fatos p+p::before{left:30%;right:30%;top:0;bottom:auto;width:auto;height:1px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--gold) 45%,transparent),transparent)}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -331,16 +348,16 @@ footer.site{padding-bottom:130px}
   </div>
 </section>
 
-<section aria-label="Dados da OMS">
-  <div class="wrap rv" style="text-align:center">
+<section class="oms" aria-label="Dados da OMS">
+  <div class="wrap rv">
     <p class="over"><span class="pt">Por que este livro</span><span class="en" lang="en-GB">Why this book</span></p>
     <div class="fatos">
-      <p><b><span class="pt">+740 mil</span><span class="en" lang="en-GB">740,000+</span></b><span class="pt">pessoas morrem por suicídio a cada ano no mundo</span><span class="en" lang="en-GB">people die by suicide every year</span></p>
+      <p><b><span class="pt"><i>+</i>740<i> mil</i></span><span class="en" lang="en-GB">740,000<i>+</i></span></b><span class="pt">pessoas morrem por suicídio a cada ano no mundo</span><span class="en" lang="en-GB">people die by suicide every year</span></p>
       <p><b>73%</b><span class="pt">das mortes acontecem em países de baixa e média renda</span><span class="en" lang="en-GB">of these deaths are in low- and middle-income countries</span></p>
-      <p><b><span class="pt">2ª</span><span class="en" lang="en-GB">2nd</span></b><span class="pt">Segunda causa de morte entre jovens de 15 a 29 anos</span><span class="en" lang="en-GB">Second leading cause of death among 15 to 29 year olds</span></p>
+      <p><b><span class="pt">2<i>ª</i></span><span class="en" lang="en-GB">2<i>nd</i></span></b><span class="pt">Segunda causa de morte entre jovens de 15 a 29 anos</span><span class="en" lang="en-GB">Second leading cause of death among 15 to 29 year olds</span></p>
     </div>
-    <p style="margin-top:30px"><span class="pt">Com ajuda no tempo certo, o suicídio pode ser prevenido.</span><span class="en" lang="en-GB">With timely help, suicides can be prevented.</span></p>
-    <small style="display:block;margin-top:20px;color:var(--soft)"><span class="pt">Fonte: Organização Mundial da Saúde, ficha atualizada em 3 de novembro de 2026 (dados por idade e renda: 2023)</span><span class="en" lang="en-GB">Source: World Health Organization fact sheet, updated 3 November 2026 (age and income figures: 2023)</span> · <a href="https://www.who.int/news-room/fact-sheets/detail/suicide" target="_blank" rel="noopener">who.int</a></small>
+    <p class="esperanca"><span class="pt">Com ajuda no tempo certo, o suicídio pode ser prevenido.</span><span class="en" lang="en-GB">With timely help, suicides can be prevented.</span></p>
+    <small class="fonte"><span class="pt">Fonte: Organização Mundial da Saúde, ficha atualizada em 3 de novembro de 2026 (dados por idade e renda: 2023)</span><span class="en" lang="en-GB">Source: World Health Organization fact sheet, updated 3 November 2026 (age and income figures: 2023)</span> · <a href="https://www.who.int/news-room/fact-sheets/detail/suicide" target="_blank" rel="noopener">who.int</a></small>
   </div>
 </section>
 
