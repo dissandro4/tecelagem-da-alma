@@ -257,6 +257,34 @@ footer.site{padding-bottom:130px}
 .th{display:grid;place-items:center;width:46px;height:46px;border-radius:8px;background:linear-gradient(150deg,#4a2a10,#190b03);border:1px solid #c79f5d66;color:#eddcb6;font:400 1.15rem var(--serif)}
 .dock>img{object-fit:cover}
 @media (min-width:901px){.sound{align-items:start}.poster{position:sticky;top:86px;max-width:min(540px,calc((100vh - 104px)*.6))}.dock{left:auto;right:20px;translate:0 160%;width:480px}.dock.open{translate:0 0}}
+.sound>.caixa{position:sticky;top:96px;align-self:start}
+@media (max-width:900px){.sound>.caixa{position:static}}
+.dock>img{cursor:pointer}
+#arte{margin:auto;padding:0;border:0;background:none;max-width:100vw;max-height:100dvh;overflow:hidden;color:#f1e3c6}
+#arte[open]{display:flex;flex-direction:column;align-items:center;gap:12px;animation:swap .6s var(--ease)}
+#arte::backdrop{background:#050302ee;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#arte .poster{position:relative;top:0;flex:none;width:min(94vw,540px,calc((100dvh - 96px)*.6));max-width:none}
+.arte-ctl{gap:12px}
+.arte-ctl button{color:#f1e3c6;width:52px;height:52px}.arte-ctl button.main{width:60px;color:#d9bd86;border-color:#d9bd86}
+.ondas{display:flex;align-items:center;justify-content:center;gap:3px}
+.ondas i{width:2px;height:14%;border-radius:2px;background:#d9bd86;animation:onda .9s ease-in-out infinite alternate paused}
+.playing .ondas i{animation-play-state:running}
+@keyframes onda{to{height:var(--h)}}
+.ondas.faixa{justify-content:space-between;gap:2px;height:34px;margin-top:14px}.ondas.faixa i{background:var(--gold);opacity:.7}
+.poster .ondas{position:relative;flex:none;height:9cqw;margin:0 12cqw 5cqw}
+.poster .p-lyr{margin-bottom:3cqw}
+.btn.ver{display:inline-flex;align-items:center;gap:10px;margin-top:16px}
+.btn.ver svg{width:18px;height:18px;fill:none;stroke:var(--gold);stroke-width:1.5;stroke-linecap:round}
+#arte[open]{width:100vw}
+.palco{position:relative}
+.disco{position:absolute;top:50%;left:58%;width:78%;aspect-ratio:1;translate:0 -50%;border-radius:50%;background:repeating-radial-gradient(circle,#0f0b08 0 2px,#2a2017 3px,#0f0b08 4px);border:1px solid #c79f5d55;animation:spin 7s linear infinite paused;display:grid;place-items:center}
+.disco::after{content:"";position:absolute;width:6%;aspect-ratio:1;border-radius:50%;background:#050302;border:1px solid #d9bd86}
+.disco img{width:40%;aspect-ratio:1;border-radius:50%;object-fit:cover;max-height:none}
+.playing .disco{animation-play-state:running}
+.disco.mini{display:none;position:relative;top:0;left:0;translate:none;width:52px;flex:none;align-self:center}
+@media (min-width:900px){#arte .palco{margin-right:18%}}
+@media (max-width:899px){.palco>.disco{display:none}.disco.mini{display:grid}}
+@media (max-width:520px){.dock{gap:8px}.ctl button{width:32px}.ctl button.main{width:42px}.arte-ctl button{width:48px}.arte-ctl button.main{width:56px}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -550,15 +578,13 @@ footer.site{padding-bottom:130px}
 
 <section id="musica">
   <div class="wrap sound">
-    <div class="poster rv" id="poster">
-      <img class="p-fundo" src="assets/capa-fundo.jpg?v=1" alt="">
-      <img class="p-top" id="cover" src="assets/capa-a.jpg?v=1" alt="Instrumentos da canção">
-      <div class="p-head"><svg class="p-emb" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 4v32M14 4v32M20 4v32M26 4v32M32 4v32M4 8h32M4 15h32M4 25h32M4 32h32M14 15l12 10M26 15 14 25"/></svg><span>TECELAGEM DA ALMA</span><h3 id="ptitle"></h3></div>
-      <div class="p-lyr" id="plyr" tabindex="0" aria-label="Letra da canção" lang="pt-BR"></div>
-    </div>
+    <img class="rv caixa" src="assets/caixa.jpg" alt="Caixa do livro com um pequeno tear e o disco Tecelagem da Alma" loading="lazy">
     <div class="rv">
       <p class="over"><span class="pt">A música</span><span class="en" lang="en-GB">The music</span></p>
       <h2><span class="pt">Feche os olhos e escute a trama</span><span class="en" lang="en-GB">Close your eyes and hear the weave</span></h2>
+      <div class="player"><button class="btn" data-play><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><b><span class="pt">Ouvir</span><span class="en" lang="en-GB">Play</span></b></button><input type="range" id="seek2" min="0" max="1000" value="0" aria-label="Posição da música"><time id="time2">0:00</time></div>
+      <div class="ondas faixa" aria-hidden="true"><i style="--h:30%;animation-duration:0.6s;animation-delay:-0.00s"></i><i style="--h:77%;animation-duration:1.2s;animation-delay:-0.37s"></i><i style="--h:53%;animation-duration:1.1s;animation-delay:-0.74s"></i><i style="--h:100%;animation-duration:1.0s;animation-delay:-0.21s"></i><i style="--h:76%;animation-duration:0.9s;animation-delay:-0.58s"></i><i style="--h:52%;animation-duration:0.8s;animation-delay:-0.05s"></i><i style="--h:99%;animation-duration:0.7s;animation-delay:-0.42s"></i><i style="--h:75%;animation-duration:0.6s;animation-delay:-0.79s"></i><i style="--h:51%;animation-duration:1.2s;animation-delay:-0.26s"></i><i style="--h:98%;animation-duration:1.1s;animation-delay:-0.63s"></i><i style="--h:74%;animation-duration:1.0s;animation-delay:-0.10s"></i><i style="--h:50%;animation-duration:0.9s;animation-delay:-0.47s"></i><i style="--h:97%;animation-duration:0.8s;animation-delay:-0.84s"></i><i style="--h:73%;animation-duration:0.7s;animation-delay:-0.31s"></i><i style="--h:49%;animation-duration:0.6s;animation-delay:-0.68s"></i><i style="--h:96%;animation-duration:1.2s;animation-delay:-0.15s"></i><i style="--h:72%;animation-duration:1.1s;animation-delay:-0.52s"></i><i style="--h:48%;animation-duration:1.0s;animation-delay:-0.89s"></i><i style="--h:95%;animation-duration:0.9s;animation-delay:-0.36s"></i><i style="--h:71%;animation-duration:0.8s;animation-delay:-0.73s"></i><i style="--h:47%;animation-duration:0.7s;animation-delay:-0.20s"></i><i style="--h:94%;animation-duration:0.6s;animation-delay:-0.57s"></i><i style="--h:70%;animation-duration:1.2s;animation-delay:-0.04s"></i><i style="--h:46%;animation-duration:1.1s;animation-delay:-0.41s"></i><i style="--h:93%;animation-duration:1.0s;animation-delay:-0.78s"></i><i style="--h:69%;animation-duration:0.9s;animation-delay:-0.25s"></i><i style="--h:45%;animation-duration:0.8s;animation-delay:-0.62s"></i><i style="--h:92%;animation-duration:0.7s;animation-delay:-0.09s"></i><i style="--h:68%;animation-duration:0.6s;animation-delay:-0.46s"></i><i style="--h:44%;animation-duration:1.2s;animation-delay:-0.83s"></i><i style="--h:91%;animation-duration:1.1s;animation-delay:-0.30s"></i><i style="--h:67%;animation-duration:1.0s;animation-delay:-0.67s"></i><i style="--h:43%;animation-duration:0.9s;animation-delay:-0.14s"></i><i style="--h:90%;animation-duration:0.8s;animation-delay:-0.51s"></i><i style="--h:66%;animation-duration:0.7s;animation-delay:-0.88s"></i><i style="--h:42%;animation-duration:0.6s;animation-delay:-0.35s"></i><i style="--h:89%;animation-duration:1.2s;animation-delay:-0.72s"></i><i style="--h:65%;animation-duration:1.1s;animation-delay:-0.19s"></i><i style="--h:41%;animation-duration:1.0s;animation-delay:-0.56s"></i><i style="--h:88%;animation-duration:0.9s;animation-delay:-0.03s"></i><i style="--h:64%;animation-duration:0.8s;animation-delay:-0.40s"></i><i style="--h:40%;animation-duration:0.7s;animation-delay:-0.77s"></i><i style="--h:87%;animation-duration:0.6s;animation-delay:-0.24s"></i><i style="--h:63%;animation-duration:1.2s;animation-delay:-0.61s"></i><i style="--h:39%;animation-duration:1.1s;animation-delay:-0.08s"></i><i style="--h:86%;animation-duration:1.0s;animation-delay:-0.45s"></i><i style="--h:62%;animation-duration:0.9s;animation-delay:-0.82s"></i><i style="--h:38%;animation-duration:0.8s;animation-delay:-0.29s"></i><i style="--h:85%;animation-duration:0.7s;animation-delay:-0.66s"></i><i style="--h:61%;animation-duration:0.6s;animation-delay:-0.13s"></i><i style="--h:37%;animation-duration:1.2s;animation-delay:-0.50s"></i><i style="--h:84%;animation-duration:1.1s;animation-delay:-0.87s"></i><i style="--h:60%;animation-duration:1.0s;animation-delay:-0.34s"></i><i style="--h:36%;animation-duration:0.9s;animation-delay:-0.71s"></i><i style="--h:83%;animation-duration:0.8s;animation-delay:-0.18s"></i><i style="--h:59%;animation-duration:0.7s;animation-delay:-0.55s"></i></div>
+      <button class="btn ver" data-arte><svg viewBox="0 0 24 24"><path d="M5 6h14M7 10h10M5 14h14M8 18h8"/></svg><b><span class="pt">Ver a arte e a letra</span><span class="en" lang="en-GB">See the art and lyrics</span></b></button>
       <p class="credito"><span class="pt">Canções criadas por Dissandro Santos a partir das poesias e dos textos do livro.</span><span class="en" lang="en-GB">Songs created by Dissandro Santos from the poems and texts of the book.</span></p>
       <ol class="list"><li><button class="tr" data-i="0"><span class="th">1</span><span class="nm"><b><span class="pt">Qual o tecido da sua Alma?</span><span class="en" lang="en-GB">What Is the Fabric of Your Soul?</span></b><small><span class="pt">Capítulo I</span><span class="en" lang="en-GB">Chapter I</span></small></span><span class="wv" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><time>4:29</time></button></li><li><button class="tr" data-i="1"><span class="th">2</span><span class="nm"><b><span class="pt">Cedo</span><span class="en" lang="en-GB">Early</span></b><small><span class="pt">Capítulo II</span><span class="en" lang="en-GB">Chapter II</span></small></span><span class="wv" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><time>4:27</time></button></li><li><button class="tr" data-i="2"><span class="th">3</span><span class="nm"><b><span class="pt">Banquete do Corvo</span><span class="en" lang="en-GB">The Crow’s Banquet</span></b><small><span class="pt">Capítulo II</span><span class="en" lang="en-GB">Chapter II</span> · <span class="pt">do texto de Wesley Sathler</span><span class="en" lang="en-GB">from the text by Wesley Sathler</span></small><em><span class="pt">Na ponte, uma conversa que devolve a vida</span><span class="en" lang="en-GB">On a bridge, a conversation that gives life back</span></em></span><span class="wv" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><time>5:14</time></button></li><li><button class="tr" data-i="3"><span class="th">4</span><span class="nm"><b><span class="pt">Dissonância</span><span class="en" lang="en-GB">Dissonance</span></b><small><span class="pt">Capítulo III</span><span class="en" lang="en-GB">Chapter III</span></small></span><span class="wv" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><time>4:19</time></button></li><li><button class="tr" data-i="4"><span class="th">5</span><span class="nm"><b><span class="pt">Leão Quebrado</span><span class="en" lang="en-GB">The Broken Lion</span></b><small><span class="pt">Capítulo IV</span><span class="en" lang="en-GB">Chapter IV</span> · <span class="pt">do texto de Herica Godoy</span><span class="en" lang="en-GB">from the text by Herica Godoy</span></small><em><span class="pt">Uma história real de perda e de como seguir em frente</span><span class="en" lang="en-GB">A true story of loss and of finding the way on</span></em></span><span class="wv" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><time>3:54</time></button></li><li><button class="tr" data-i="5"><span class="th">6</span><span class="nm"><b><span class="pt">Trilhos</span><span class="en" lang="en-GB">Tracks</span></b><small><span class="pt">Capítulo X</span><span class="en" lang="en-GB">Chapter X</span></small></span><span class="wv" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><time>3:49</time></button></li><li><button class="tr" data-i="6"><span class="th">7</span><span class="nm"><b><span class="pt">Feridas</span><span class="en" lang="en-GB">Wounds</span></b><small><span class="pt">Capítulo XIII</span><span class="en" lang="en-GB">Chapter XIII</span></small></span><span class="wv" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><time>5:54</time></button></li></ol>
       <p class="cuide"><span class="pt">Estas canções nascem dos textos do livro. Falam de dor e suicídio, e apontam para a esperança. Se precisar conversar</span><span class="en" lang="en-GB">These songs grow out of the book. They speak of pain and suicide, and point towards hope. If you need to talk</span>: <a href="tel:188">CVV 188</a> · <a href="tel:116123">Samaritans 116 123</a></p>
@@ -585,12 +611,19 @@ footer.site{padding-bottom:130px}
 </section>
 </main>
 <footer class="site">Tecelagem da Alma · <span class="pt">idealização</span><span class="en" lang="en-GB">created by</span> Dissandro Santos · Editorial Minimalismos · 2026</footer>
+<dialog id="arte" aria-label="Arte e letra da canção"><div class="palco"><div class="disco" aria-hidden="true"><img src="assets/capa-a.jpg?v=1" alt=""></div><div class="poster" id="poster">
+      <img class="p-fundo" src="assets/capa-fundo.jpg?v=1" alt="">
+      <img class="p-top" id="cover" src="assets/capa-a.jpg?v=1" alt="Instrumentos da canção">
+      <div class="p-head"><svg class="p-emb" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 4v32M14 4v32M20 4v32M26 4v32M32 4v32M4 8h32M4 15h32M4 25h32M4 32h32M14 15l12 10M26 15 14 25"/></svg><span>TECELAGEM DA ALMA</span><h3 id="ptitle"></h3></div>
+      <div class="p-lyr" id="plyr" tabindex="0" aria-label="Letra da canção" lang="pt-BR"></div><div class="ondas" aria-hidden="true"><i style="--h:30%;animation-duration:0.6s;animation-delay:-0.00s"></i><i style="--h:77%;animation-duration:1.2s;animation-delay:-0.37s"></i><i style="--h:53%;animation-duration:1.1s;animation-delay:-0.74s"></i><i style="--h:100%;animation-duration:1.0s;animation-delay:-0.21s"></i><i style="--h:76%;animation-duration:0.9s;animation-delay:-0.58s"></i><i style="--h:52%;animation-duration:0.8s;animation-delay:-0.05s"></i><i style="--h:99%;animation-duration:0.7s;animation-delay:-0.42s"></i><i style="--h:75%;animation-duration:0.6s;animation-delay:-0.79s"></i><i style="--h:51%;animation-duration:1.2s;animation-delay:-0.26s"></i><i style="--h:98%;animation-duration:1.1s;animation-delay:-0.63s"></i><i style="--h:74%;animation-duration:1.0s;animation-delay:-0.10s"></i><i style="--h:50%;animation-duration:0.9s;animation-delay:-0.47s"></i><i style="--h:97%;animation-duration:0.8s;animation-delay:-0.84s"></i><i style="--h:73%;animation-duration:0.7s;animation-delay:-0.31s"></i><i style="--h:49%;animation-duration:0.6s;animation-delay:-0.68s"></i><i style="--h:96%;animation-duration:1.2s;animation-delay:-0.15s"></i><i style="--h:72%;animation-duration:1.1s;animation-delay:-0.52s"></i><i style="--h:48%;animation-duration:1.0s;animation-delay:-0.89s"></i><i style="--h:95%;animation-duration:0.9s;animation-delay:-0.36s"></i><i style="--h:71%;animation-duration:0.8s;animation-delay:-0.73s"></i><i style="--h:47%;animation-duration:0.7s;animation-delay:-0.20s"></i><i style="--h:94%;animation-duration:0.6s;animation-delay:-0.57s"></i><i style="--h:70%;animation-duration:1.2s;animation-delay:-0.04s"></i><i style="--h:46%;animation-duration:1.1s;animation-delay:-0.41s"></i><i style="--h:93%;animation-duration:1.0s;animation-delay:-0.78s"></i><i style="--h:69%;animation-duration:0.9s;animation-delay:-0.25s"></i><i style="--h:45%;animation-duration:0.8s;animation-delay:-0.62s"></i><i style="--h:92%;animation-duration:0.7s;animation-delay:-0.09s"></i><i style="--h:68%;animation-duration:0.6s;animation-delay:-0.46s"></i><i style="--h:44%;animation-duration:1.2s;animation-delay:-0.83s"></i><i style="--h:91%;animation-duration:1.1s;animation-delay:-0.30s"></i><i style="--h:67%;animation-duration:1.0s;animation-delay:-0.67s"></i><i style="--h:43%;animation-duration:0.9s;animation-delay:-0.14s"></i><i style="--h:90%;animation-duration:0.8s;animation-delay:-0.51s"></i><i style="--h:66%;animation-duration:0.7s;animation-delay:-0.88s"></i><i style="--h:42%;animation-duration:0.6s;animation-delay:-0.35s"></i><i style="--h:89%;animation-duration:1.2s;animation-delay:-0.72s"></i><i style="--h:65%;animation-duration:1.1s;animation-delay:-0.19s"></i><i style="--h:41%;animation-duration:1.0s;animation-delay:-0.56s"></i><i style="--h:88%;animation-duration:0.9s;animation-delay:-0.03s"></i><i style="--h:64%;animation-duration:0.8s;animation-delay:-0.40s"></i><i style="--h:40%;animation-duration:0.7s;animation-delay:-0.77s"></i><i style="--h:87%;animation-duration:0.6s;animation-delay:-0.24s"></i><i style="--h:63%;animation-duration:1.2s;animation-delay:-0.61s"></i></div>
+    </div></div><div class="ctl arte-ctl"><div class="disco mini" aria-hidden="true"><img src="assets/capa-a.jpg?v=1" alt=""></div><button id="aprev" aria-label="Anterior / Previous"><svg viewBox="0 0 24 24"><path d="M6 5v14M19 6l-9 6 9 6z"/></svg></button><button id="aplay" class="main" aria-label="Tocar ou pausar / Play or pause"><svg viewBox="0 0 24 24" class="i-play"><path d="M8 5l11 7-11 7z"/></svg><svg viewBox="0 0 24 24" class="i-pause"><path d="M9 5v14M15 5v14"/></svg></button><button id="anext" aria-label="Próxima / Next"><svg viewBox="0 0 24 24"><path d="M18 5v14M5 6l9 6-9 6z"/></svg></button><button id="afechar" aria-label="Fechar / Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></dialog>
 <div class="dock" id="dock" role="region" aria-label="Player">
   <img id="dimg" src="assets/capa-a.jpg?v=1" alt="">
   <div class="meta"><b id="dname"></b><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Posição da música"><time id="time">0:00</time></div>
   <div class="ctl">
     <button id="prev" aria-label="Anterior / Previous"><svg viewBox="0 0 24 24"><path d="M6 5v14M19 6l-9 6 9 6z"/></svg></button>
     <button id="toggle" class="main" aria-label="Tocar ou pausar / Play or pause"><svg viewBox="0 0 24 24" class="i-play"><path d="M8 5l11 7-11 7z"/></svg><svg viewBox="0 0 24 24" class="i-pause"><path d="M9 5v14M15 5v14"/></svg></button>
+    <button data-arte aria-label="Ver a arte e a letra / Art and lyrics"><svg viewBox="0 0 24 24"><path d="M5 6h14M7 10h10M5 14h14M8 18h8"/></svg></button>
     <button id="stop" aria-label="Parar / Stop"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1"/></svg></button>
     <button id="next" aria-label="Próxima / Next"><svg viewBox="0 0 24 24"><path d="M18 5v14M5 6l9 6-9 6z"/></svg></button>
   </div>
@@ -611,7 +644,7 @@ const both=(pt,en)=>'<span class="pt">'+pt+'</span><span class="en">'+en+'</span
 const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const show=i=>{cur=(i+tracks.length)%tracks.length;const k=tracks[cur];
   $('#dname').innerHTML=both(k.pt,k.en);$('#dimg').src=k.img;
-  const c=$('#cover');c.src=k.top;
+  const c=$('#cover');c.src=k.top;$$('.disco img').forEach(d=>d.src=k.top);
   $('#ptitle').innerHTML=both(k.pt,k.en);
   const p=$('#plyr');p.textContent=k.lyr;p.scrollTop=0;
   const po=$('#poster');po.classList.remove('swap');void po.offsetWidth;po.classList.add('swap');
@@ -624,7 +657,13 @@ const sync=()=>{const on=!song.paused;document.body.classList.toggle('playing',o
   $$('[data-play]').forEach(b=>{b.setAttribute('aria-pressed',on);const el=b.querySelector('b'), hero=!b.querySelector('.eq');
     el.innerHTML=on?both('Pausar','Pause'):hero?both('Ouvir a música','Play the music'):both('Ouvir','Play')})};
 $$('[data-play]').forEach(b=>b.onclick=toggle);
+const arte=$('#arte');
+const abrir=()=>{if(!arte.open)arte.showModal();hold=0;roll()};
 $$('.tr').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;i===cur&&!song.paused?song.pause():play(i)});
+$$('[data-arte]').forEach(b=>b.onclick=()=>{if(loaded<0)play(cur);abrir()});
+$('#dimg').onclick=abrir;$('#aplay').onclick=toggle;$('#anext').onclick=()=>play(cur+1);$('#aprev').onclick=()=>play(cur-1);
+$('#afechar').onclick=()=>arte.close();arte.onclick=e=>{if(e.target===arte)arte.close()};
+$('#seek2').oninput=e=>{if(song.duration&&loaded>=0)song.currentTime=e.target.value/1000*song.duration};
 $('#toggle').onclick=toggle;
 $('#next').onclick=()=>play(cur+1);
 $('#prev').onclick=()=>{if(song.currentTime>3)song.currentTime=0;else play(cur-1)};
@@ -635,7 +674,7 @@ let hold=0;
 ['wheel','touchstart','touchmove','pointerdown','keydown'].forEach(e=>$('#plyr').addEventListener(e,()=>hold=Date.now()+5000,{passive:true}));
 const roll=()=>{const p=$('#plyr');if(Date.now()<hold||!song.duration||loaded!==cur)return;
   const f=Math.min(1,Math.max(0,(song.currentTime/song.duration-.07)/.86));p.scrollTop=f*(p.scrollHeight-p.clientHeight)};
-song.ontimeupdate=()=>{const t=song.currentTime;roll();seek.value=t/song.duration*1000||0;$('#time').textContent=clock(t)};
+song.ontimeupdate=()=>{const t=song.currentTime;roll();seek.value=t/song.duration*1000||0;$('#time').textContent=clock(t);$('#seek2').value=seek.value;$('#time2').textContent=clock(t)};
 seek.oninput=()=>{if(song.duration)song.currentTime=seek.value/1000*song.duration};
 if('mediaSession' in navigator){const m=navigator.mediaSession;m.setActionHandler('play',()=>play());m.setActionHandler('pause',()=>song.pause());m.setActionHandler('nexttrack',()=>play(cur+1));m.setActionHandler('previoustrack',()=>play(cur-1))}
 show(0);
