@@ -302,6 +302,10 @@ footer.site{padding-bottom:130px}
 @media(max-width:520px){.oms .fatos p{grid-template-columns:1fr;gap:14px}}
 body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 .oms .chama{font-weight:200;font-size:1.25rem;margin:36px 0 14px;color:var(--tx)}
+.oms .btn,html.light .oms .btn{border:.5px solid #e9c76b;transition:box-shadow .3s var(--ease),background .3s,transform .22s var(--ease)}
+.oms .btn:hover,.oms .btn:focus-visible{border-color:#f6d985;box-shadow:0 0 14px #e9c76b59,0 0 34px #e9c76b2e,inset 0 0 12px #e9c76b1f}
+.oms .btn:active{transform:translateY(0) scale(.98);box-shadow:0 0 20px #f6d985a6,0 0 54px #e9c76b59,inset 0 0 18px #e9c76b47;transition-duration:.08s}
+@media(min-width:761px){.stick{gap:clamp(52px,8vh,88px)}.wk{width:min(40vh,70vw)}.wk:nth-child(odd){translate:0 -1vh}.wk:nth-child(even){translate:0 3vh}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
