@@ -1,0 +1,18 @@
+#deskTA{display:grid;grid-template-columns:1.35fr 1fr 1.05fr;gap:8px;margin:0 0 12px}
+#deskTA button,#body .assessment button{border:1px solid #68b8ac88;border-radius:12px;padding:12px 5px;color:#a7e3d6;background:linear-gradient(135deg,#89dfca17,transparent);font:500 clamp(13px,1.3vw,15px)/1.3 'DM Sans',sans-serif;min-height:46px;overflow-wrap:anywhere}
+#body .assessment button{padding:12px}
+#body .assessment button.primary{background:#ffce94;color:#112229}
+#deskTA button:active,#body .assessment button:active{border-color:#ffb553;color:#ffb553}
+#branch{width:100%;margin-bottom:10px;font-size:16px}
+#body .assessment{display:grid;gap:14px;min-width:0;padding:18px 0;border-block:1px solid #78b8af38;margin:16px 0;line-height:1.5;overflow-wrap:anywhere}
+#body .assessment :is(p,h3){margin:0}
+#body .assessment label{display:block;font-size:16px}
+#body .assessment fieldset{min-width:0;border:1px solid #84cfbf66;border-radius:12px}
+#body .assessment :is(input,select,textarea){display:block;width:100%;margin-top:6px;font-size:16px}
+#body .assessment input[type=checkbox]{display:inline-block;width:18px;height:18px;vertical-align:middle;accent-color:#71ceb6}
+#body .assessment div{display:grid;grid-template-columns:1.45fr 1fr 45px;align-items:center;gap:8px;font-size:14px}
+#body .assessment meter{min-width:0;width:100%;accent-color:#83dbcd}
+#body .assessment summary{color:#a1e5da;cursor:pointer}
+#body .assessment small,#workspace .auriscore{color:#ffcf90;font:500 14px/1.5 'DM Sans',sans-serif}
+#workspace .auriscore{margin-bottom:9px}
+#deskTA{grid-template-columns:repeat(2,minmax(0,1fr))}@media(min-width:900px){#deskTA{grid-template-columns:repeat(4,minmax(0,1fr))}}

@@ -1,0 +1,22 @@
+#stloom{--mint:#91e5d3;--amber:#ffbf79;color:#f4f2e9;font:400 16px/1.5 'DM Sans',sans-serif}
+#stloom button,#stloom summary{padding:10px 12px;min-height:44px;font:500 15px/1.4 'DM Sans',sans-serif;color:var(--mint);background:linear-gradient(140deg,#d8fffb14,transparent);border:1px solid #5fd3be85;border-radius:12px;cursor:pointer}
+#stloom button:is(:active,:focus-visible,:hover,[aria-pressed=true]),#stloom summary:focus-visible{color:var(--amber);border-color:currentColor;box-shadow:0 0 14px #ffb96840,inset 0 0 14px #ffc77320}
+#stloom .sttools,#stloom .ststats{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px}
+#stloom .sttools button{flex:auto}
+#stloom .ststats{margin-top:14px;text-align:center;color:#c2d3d5;font-size:clamp(12px,3.6vw,15px)}
+#stloom .ststats div{flex:1;border-top:1px solid #486065;padding-top:7px}
+#stloom .ststats b{display:block;font-weight:500;font-size:clamp(23px,6.5vw,30px);color:var(--amber);font-variant-numeric:tabular-nums}
+#stloom .stglass{background:radial-gradient(ellipse at 50% 28%,#1252527a,transparent 55%),linear-gradient(145deg,#1b2731,#0b1119 72%);border:1px solid #55797988;border-radius:22px;box-shadow:inset 0 1px 0 #ffffff24;overflow:hidden}
+#stloom .stscene{perspective:850px;max-width:355px;width:90%;margin:auto;aspect-ratio:1.16;display:grid;place-items:center}
+#stloom .stplane{position:relative;transform-style:preserve-3d;transform:rotateX(38deg);width:95%;aspect-ratio:1;grid-area:1/1}
+#stloom .stplane svg{width:100%;position:absolute;border-radius:50%;border:1px solid #81dcc735;box-shadow:0 0 0 9px #82e6c209,0 0 0 10px #82e6c221;opacity:.85}
+#stloom .stplane i{position:absolute;left:43%;top:43%;width:14%;height:14%;background:radial-gradient(circle at 32% 27%,#fffcec,#feddb4 12%,#cc802b 35%,#432005 67%,#ffd68d);border-radius:50%;box-shadow:0 0 24px #ffc47699;transform:translateZ(12px) rotateX(-38deg)}
+#stloom .stplane button{position:absolute;transform:translate(-50%,-50%) translateZ(8px) rotateX(-38deg);border-radius:50%;width:44px;height:44px;background:linear-gradient(145deg,#33545b,#0e202a 55%);box-shadow:0 8px 16px #020d17ab,inset 0 1px 0 #cafffa57}
+#stloom #stnote{padding:8px 18px 0;position:relative}
+#stloom #stnote b{color:var(--amber);font-size:18px}
+#stloom details{margin:18px 0}
+#stloom li{margin-bottom:9px}
+#stloom ul{padding-left:20px}
+#stloom a{color:var(--mint);text-decoration:underline}
+#stloom .strow{width:100%;text-align:left;margin-top:8px;overflow-wrap:anywhere;color:#ebefee}
+#stloom .strow b{display:block;color:var(--amber);margin-bottom:5px}
