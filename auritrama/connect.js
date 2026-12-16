@@ -60,10 +60,11 @@ function preview(k,msg,out){
 window.showLinks=function(){
  openPanel('Auritrama • Conexões',`<div class="auriC"><h2>Integrações</h2>
  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px" id="hubTA">
- ${['Meta · WhatsApp','E-mail','OpenAI · API','Site institucional','Ateliê editorial','Metodologia dos 13'].map((t,i)=>'<button type="button" style="min-height:78px;flex-direction:column" data-link="'+i+'">'+t+'<small>'+(i<2?'Uso manual':i===2?'Sem conexão':'Configurar link')+'</small></button>').join('')}</div>
+ ${['Meta · WhatsApp','E-mail','OpenAI · API','Site institucional','Ateliê editorial','Metodologia dos 13'].map((t,i)=>'<button type="button" style="min-height:78px;flex-direction:column" data-link="'+i+'">'+t+'<small>'+(i<2?'Uso manual':i===2?'Sem conexão':'Abrir ou editar')+'</small></button>').join('')}</div>
  <div id="configTA"></div>
  <p>Escolha um canal. O destino fica neste navegador e pode ser visto por quem usa o mesmo perfil. Apague-o em aparelhos compartilhados.</p>
  ${channel('wa')}${channel('email')}
+ <details><summary>Afinidade local · sem créditos</summary><p>Na lista do Atlas, toque em Relevância e escolha Afinidade local. A ordem considera o objetivo, as áreas do perfil e os títulos e descrições das oportunidades salvas. O cálculo acontece no aparelho. Não lê anexos nem envia dados a uma IA externa.</p></details>
  <details><summary>ChatGPT e API da OpenAI<small>Comando pronto disponível • API desligada</small></summary>
  <p>Abra uma oportunidade, escolha o material e copie o comando. Revise o texto e cole no ChatGPT. O Atlas não usa tokens para preparar o comando. O uso no ChatGPT depende do seu plano.</p>
  <div class="rowC">${ext('https://chatgpt.com/','Abrir ChatGPT')}</div>
@@ -83,7 +84,7 @@ window.showLinks=function(){
  document.querySelectorAll('#hubTA button').forEach(x=>x.style.borderColor=x===b?'#ffbb68':'')
  panels.forEach(x=>x.open=false)
  box.replaceChildren()
- if(i<3){panels[i].open=true;panels[i].scrollIntoView({block:'start'});return}
+ if(i<3){panels[i===2?3:i].open=true;panels[i===2?3:i].scrollIntoView({block:'start'});return}
  const id='ta.module.'+i
  box.innerHTML='<h3></h3><p>Salve o endereço público neste navegador. O atalho abre o produto em outra aba. Sem sincronização de dados. Evite links com senha ou convite.</p><input aria-label="Endereço público" style="width:100%" placeholder="https://…"><div class="rowC"><button>Salvar link</button><button>Remover</button></div><output></output>'
  box.querySelector('h3').textContent=b.firstChild.textContent
@@ -91,7 +92,7 @@ window.showLinks=function(){
  function renderLink(){
  try{const url=new URL(input.value);if(url.protocol!=='https:'||url.username||url.password||url.search||url.hash)throw Error()
  localStorage.setItem(id,url.href);out.innerHTML=ext(url.href,'Abrir produto')}catch{out.textContent='Use um endereço HTTPS público sem parâmetros. Verifique se o armazenamento está disponível.'}}
- try{input.value=localStorage.getItem(id)||''}catch{}
+ try{input.value=localStorage.getItem(id)||['','','','https://dissandro4.github.io/tecelagem-da-alma/','https://atelie-editorial.dissandro.chatgpt.site/','https://dissandro4.github.io/tecelagem-metodologia-13/'][i]}catch{}
  if(input.value)renderLink()
  saveLink.onclick=renderLink
  remove.onclick=()=>{try{localStorage.removeItem(id)}catch{return}input.value='';out.textContent='Atalho removido'}

@@ -50,22 +50,61 @@ function resultCard(x,j){
  const [head,note]=reading(x),color=({'Fomento':'#80d5dc','Concurso':'#c4b5fa','Patrocínio':'#f1c58e','Contratação':'#e8a88e'})[x.type]||'#a6c4d4'
  const v=x.programs?'Análise sem aporte garantido':money(x)||x.org||x.route||x.tags.join(' · ')||x.s
  const urgent=x.days!==null&&x.days<=7&&!x.expired
- return '<article class="card" style="--accent:'+color+';animation-delay:'+Math.min(j*32,220)+'ms"><div class=bar><span class=tag><b>'+h(x.type)+'</b><span>'+h(x.l)+'</span></span><button aria-label="Salvar '+h(head)+'" class=save aria-pressed="'+saved.includes(x.u)+'" onclick="save('+x.i+')">'+(saved.includes(x.u)?'★':'☆')+'</button></div><button class=title onclick="detail('+x.i+')">'+h(head)+'</button>'+(onlyTA?'<div class=auriscore>'+x.assessment.score+'% de aderência · '+x.assessment.proof+'% da ficha documentada</div>':'')+'<p class=cardNote>'+h(onlyTA?x.fit:note)+'</p><div class=sub>'+h(shortText(v,105))+'</div><footer class=bar><b class="date '+(urgent?'urgent':'')+'">'+h(status(x))+(urgent?'<time>'+date(x.d)+'</time>':'')+'</b><small>'+h(x.evidence)+'</small></footer></article>'
+ return '<article class="card" style="--accent:'+color+';animation-delay:'+Math.min(j*32,220)+'ms"><div class=bar><span class=tag><b>'+h(x.type)+'</b><span>'+h(x.l)+'</span></span><button aria-label="Salvar '+h(head)+'" class=save aria-pressed="'+saved.includes(x.u)+'" onclick="save('+x.i+')">'+(saved.includes(x.u)?'★':'☆')+'</button></div><button class=title onclick="detail('+x.i+')">'+h(head)+'</button>'+($('sort').value==='Afinidade local'&&x.localWords?'<small class="tag">'+h(x.localWords)+'</small>':'')+(onlyTA?'<div class=auriscore>'+x.assessment.score+'% de aderência · '+x.assessment.proof+'% da ficha documentada</div>':'')+'<p class=cardNote>'+h(onlyTA?x.fit:note)+'</p><div class=sub>'+h(shortText(v,105))+'</div><footer class=bar><b class="date '+(urgent?'urgent':'')+'">'+h(status(x))+(urgent?'<time>'+date(x.d)+'</time>':'')+'</b><small>'+h(x.evidence)+'</small></footer></article>'
 }
 function removeFilter(id){$(id).value='';render()}
+// TF-IDF with a Rocchio-style profile and optional positive examples.
+const auriLocal=(()=>{
+ const terms=text=>norm(text).match(/[a-z]{4,}/g)?.filter(w=>!['para','como','com','pela','pelo','entre','cada','mais','este','esta','sobre','edital','publica','chamada','projeto','projetos','selecao'].includes(w)).map(w=>w.replace(/ais$/,'al').replace(/s$/,''))||[]
+ let docs,weights,query,cache
+ function vector(text){
+  const v=new Map()
+  for(const w of terms(text))if(weights.has(w))v.set(w,(v.get(w)||0)+1)
+  let size=0
+  for(const [w,n] of v){const val=(1+Math.log(n))*weights.get(w);size+=val*val;v.set(w,val)}
+  for(const [w,n] of v)v.set(w,n/Math.sqrt(size))
+  return v
+ }
+ function fit(){
+  const key=JSON.stringify([auriProfile.goal,auriProfile.areas,saved])
+  if(cache===key)return
+  if(!docs){
+   const corpus=A.map(x=>[x.t,x.t,(x.tags||[]).join(' '),String(x.n||'').slice(0,700)].join(' '))
+   weights=new Map()
+   for(const doc of corpus)for(const w of new Set(terms(doc)))weights.set(w,1+(weights.get(w)||0))
+   for(const [w,n] of weights)weights.set(w,Math.log((1+A.length)/(1+n))+1)
+   docs=corpus.map(vector)
+  }
+  query=vector([auriProfile.goal,...auriProfile.areas,...auriProfile.areas].join(' '))
+  const fav=A.filter(x=>saved.includes(x.u))
+  for(const x of fav)for(const [w,n] of docs[x.i])query.set(w,(query.get(w)||0)+0.65*n/fav.length)
+  A.forEach(x=>{
+   const matches=[]
+   let score=0
+   for(const [w,n] of docs[x.i])if(query.has(w)){const value=n*query.get(w);score+=value;matches.push([w,value])}
+   x.localRank=score
+   x.localWords=matches.sort((a,b)=>b[1]-a[1]).slice(0,3).map(([w])=>w).join(' · ')
+  })
+  cache=key
+ }
+ return fit
+})()
+
 function render(reset=true){
  if(reset){limit=16;index=0}
  const [u,k,t,e,d,v,sort,q]=controls.map(id=>$(id).value),words=norm(q).split(/\s+/),rg=vf[$('via').selectedIndex]
+ if(sort==='Afinidade local')auriLocal()
  let base=A.filter(x=>(!$("branch").value||($("branch").value==="Fluxo contínuo"?/fluxo continuo|ano inteiro|cadastro permanente|janeiro a dezembro/.test(norm(x.label||""))&&!x.expired:x.branch===$("branch").value))&&(!onlyTA||x.fit&&!x.expired)&&(!marked||saved.includes(x.u))&&(!k||x.type==k||k==funding&&['Fomento','Concurso','Patrocínio'].includes(x.type))&&(!t||x.tags.includes(t))&&(!e||x.evidence==e||e=='Com trechos'&&x.quotes?.length)&&(!rg||rg.test(x.txt))&&words.every(w=>x.txt.includes(w))&&(!d||[true,x.days!=null&&!x.expired&&x.days<=7,x.days!=null&&!x.expired&&x.days<=30,x.days>0&&!x.expired,!x.d,x.expired][$('due').selectedIndex]))
  $('funding').classList.toggle('active',k==funding);$('week').classList.toggle('active',d=='Até 7 dias')
  stats=Object.fromEntries(names.map(n=>[n,base.filter(x=>x.uf==n).length]))
- results=base.filter(x=>!u||x.uf==u).sort((a,b)=>Number(a.expired)-Number(b.expired)||(sort=='Relevância'?(onlyTA?b.assessment.score-a.assessment.score:b.score-a.score):sort=='UF e município'?a.l.localeCompare(b.l):0)||(a.d||'Z').localeCompare(b.d||'Z'))
+ results=base.filter(x=>!u||x.uf==u).sort((a,b)=>Number(a.expired)-Number(b.expired)||(sort==='Afinidade local'?b.localRank-a.localRank:sort=='Relevância'?(onlyTA?b.assessment.score-a.assessment.score:b.score-a.score):sort=='UF e município'?a.l.localeCompare(b.l):0)||(a.d||'Z').localeCompare(b.d||'Z'))
  $('all').classList.toggle('active',!marked);$('fav').classList.toggle('active',marked);$('fav').textContent='Salvos'+(saved.length?' '+saved.length:'')
  $('count').textContent=results.length+' registros'+(u?' · '+u:'')
  $('explain').textContent='Classificação por termos. Verifique o prazo e o perfil na fonte.'+(v?' Proponente por menção no texto.':'')
  $('fitTA').setAttribute('aria-pressed',String(onlyTA))
  $('fitTA').textContent=(onlyTA?'✓ ':'')+(auriProfile.name==='Tecelagem da Alma'?'Só para a Tecelagem':'Para '+auriProfile.name)+(onlyTA?' · Ver todos':'')
  if(onlyTA)$('explain').textContent='Seleção por perfil e análise editorial. As regras automáticas indicam possibilidades. Confirme a elegibilidade antes de inscrever.'
+ if(sort==='Afinidade local')$('explain').textContent='Semelhança de texto com seu perfil e salvos · cálculo local TF-IDF. As palavras destacadas explicam a ordem. Não verifica elegibilidade, prazo ou aprovação.'
  $('metrics').innerHTML=[[results.length,'No recorte'],[results.filter(x=>x.days!=null&&x.days<=7&&!x.expired).length,'Até 7 dias'],[new Set(results.filter(x=>x.l.includes(' · ')).map(x=>x.l)).size,'Locais citados']].map(([n,l])=>'<div><b>'+n+'</b><small>'+l+'</small></div>').join('')
  $('mapLabel').textContent=u?u+' · '+results.length+' registros':'UFs com registros · '+Object.values(stats).filter(Boolean).length+'/27'
  const active=controls.slice(0,6).filter(id=>$(id).value)
