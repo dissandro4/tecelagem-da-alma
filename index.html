@@ -126,6 +126,14 @@ details p{color:var(--soft);font-size:.96rem;padding-top:6px}
 .end img{width:min(330px,80%);margin:0 auto 50px;box-shadow:0 40px 90px #000,0 0 120px #cfa96a22;border:1px solid var(--line)}
 .help{margin:80px auto 0;max-width:640px;border:1px solid var(--line);border-top-color:#cfa96a66;border-radius:22px;padding:32px;background:var(--panel)}
 .help a{color:var(--gold)}
+.contato{padding:clamp(72px,12vh,140px) 0;text-align:center}
+.contato h2{margin-bottom:12px}
+.contato .sub{color:var(--soft);font-weight:300;margin-bottom:40px}
+.contato ul{list-style:none;display:grid;gap:28px;max-width:520px;margin:0 auto}
+.contato li b{display:block;font:500 .72rem/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.contato li a{font:300 1.35rem/1.4 var(--serif);color:inherit;text-decoration:none;border-bottom:.5px solid #ffffff3a}
+.contato li a:hover,.contato li a:focus-visible{border-bottom-color:var(--gold)}
+.contato .nota{margin-top:36px;color:var(--soft);font-size:.85rem}
 footer.site{text-align:center;padding:40px 20px 60px;color:var(--soft);font-size:.85rem}
 
 .js .rv{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
@@ -312,7 +320,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 <body>
 <header class="bar">
   <a class="logo" href="#top">tecelagem da alma</a>
-  <nav aria-label="Seções"><a href="#missao"><span class="pt">A missão</span><span class="en" lang="en-GB">Mission</span></a><a href="#fios"><span class="pt">Os fios</span><span class="en" lang="en-GB">Threads</span></a><a href="poesias.html" target="_blank" rel="noopener"><span class="pt">Poesias</span><span class="en" lang="en-GB">Poems</span></a><a href="#release"><span class="pt">Release</span><span class="en" lang="en-GB">Press</span></a><a href="#musica"><span class="pt">Música</span><span class="en" lang="en-GB">Music</span></a><a href="#livro"><span class="pt">O livro</span><span class="en" lang="en-GB">The book</span></a></nav>
+  <nav aria-label="Seções"><a href="#missao"><span class="pt">A missão</span><span class="en" lang="en-GB">Mission</span></a><a href="#fios"><span class="pt">Os fios</span><span class="en" lang="en-GB">Threads</span></a><a href="poesias.html" target="_blank" rel="noopener"><span class="pt">Poesias</span><span class="en" lang="en-GB">Poems</span></a><a href="#release"><span class="pt">Release</span><span class="en" lang="en-GB">Press</span></a><a href="#musica"><span class="pt">Música</span><span class="en" lang="en-GB">Music</span></a><a href="#livro"><span class="pt">O livro</span><span class="en" lang="en-GB">The book</span></a><a href="#contato"><span class="pt">Contato</span><span class="en" lang="en-GB">Contact</span></a></nav>
   <div class="tools">
     <button class="chip" id="lang" aria-label="Português / English">EN</button>
     <button class="chip" id="theme" aria-label="Fundo preto ou branco" aria-pressed="false">◐</button>
@@ -632,6 +640,19 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
       </div>
       <p><span class="pt">Em perigo imediato: 192 (Brasil) ou 999 (Reino Unido).</span><span class="en" lang="en-GB">In immediate danger: 999 (UK) or 192 (Brazil).</span></p>
     </div>
+  </div>
+</section>
+<section class="contato" id="contato" aria-labelledby="contato-t">
+  <div class="wrap">
+    <p class="over rv"><span class="pt">Fale com a gente</span><span class="en" lang="en-GB">Get in touch</span></p>
+    <h2 class="rv" id="contato-t"><span class="pt">Contato</span><span class="en" lang="en-GB">Contact</span></h2>
+    <p class="sub rv"><span class="pt">Para imprensa, parcerias e quem quiser fazer parte.</span><span class="en" lang="en-GB">For press, partnerships and anyone who wants to join.</span></p>
+    <ul class="rv">
+      <li><b>E-mail</b><a href="mailto:contato@tecelagemdaalma.com">contato@tecelagemdaalma.com</a></li>
+      <li><b>Site</b><a href="http://tecelagemdaalma.com">tecelagemdaalma.com</a></li>
+      <li><b>Dissandro Santos</b><a href="tel:+447885694124">+44 7885 694124</a></li>
+    </ul>
+    <p class="nota rv"><span class="pt">Contatos provisórios, enquanto o projeto se organiza.</span><span class="en" lang="en-GB">Provisional contacts while the project takes shape.</span></p>
   </div>
 </section>
 </main>
