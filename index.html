@@ -134,6 +134,17 @@ details p{color:var(--soft);font-size:.96rem;padding-top:6px}
 .contato li a{font:300 1.35rem/1.4 var(--serif);color:inherit;text-decoration:none;border-bottom:.5px solid #ffffff3a}
 .contato li a:hover,.contato li a:focus-visible{border-bottom-color:var(--gold)}
 .contato .nota{margin-top:36px;color:var(--soft);font-size:.85rem}
+#menu{display:inline-grid;place-items:center}
+#menu-p{margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(420px,100vw);border:0;border-left:.5px solid #ffffff2b;background:color-mix(in srgb,var(--veil) 96%,transparent);color:var(--tx);padding:0;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#menu-p::backdrop{background:#000000a6}
+#menu-p .mp-in{padding:clamp(28px,6vh,56px) clamp(24px,5vw,44px);display:grid;gap:14px;align-content:start}
+#menu-p .mp-x{position:absolute;top:16px;right:16px}
+#menu-p .mp-t{font:500 .7rem/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin:22px 0 4px}
+#menu-p .mp-t:first-of-type{margin-top:34px}
+#menu-p .mp-l{display:grid;gap:2px}
+#menu-p .mp-l a{display:block;padding:11px 0;text-decoration:none;color:var(--tx);font:300 1.45rem/1.25 var(--serif);border-bottom:.5px solid #ffffff1a}
+#menu-p .mp-l a small{display:block;margin-top:3px;font:200 .8rem/1.4 var(--sans);letter-spacing:.04em;color:var(--soft)}
+#menu-p .mp-l a:hover,#menu-p .mp-l a:focus-visible{color:var(--gold)}
 footer.site{text-align:center;padding:40px 20px 60px;color:var(--soft);font-size:.85rem}
 
 .js .rv{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
@@ -322,12 +333,37 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
   <a class="logo" href="#top">tecelagem da alma</a>
   <nav aria-label="Seções"><a href="#missao"><span class="pt">A missão</span><span class="en" lang="en-GB">Mission</span></a><a href="#fios"><span class="pt">Os fios</span><span class="en" lang="en-GB">Threads</span></a><a href="poesias.html" target="_blank" rel="noopener"><span class="pt">Poesias</span><span class="en" lang="en-GB">Poems</span></a><a href="#release"><span class="pt">Release</span><span class="en" lang="en-GB">Press</span></a><a href="#musica"><span class="pt">Música</span><span class="en" lang="en-GB">Music</span></a><a href="#livro"><span class="pt">O livro</span><span class="en" lang="en-GB">The book</span></a><a href="#contato"><span class="pt">Contato</span><span class="en" lang="en-GB">Contact</span></a></nav>
   <div class="tools">
+    <button class="chip" id="menu" aria-label="Menu" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 20 14" width="18" height="12" aria-hidden="true"><path d="M1 1.5h18M1 7h18M1 12.5h18" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg></button>
     <button class="chip" id="lang" aria-label="Português / English">EN</button>
     <button class="chip" id="theme" aria-label="Fundo preto ou branco" aria-pressed="false">◐</button>
     <button class="chip" id="mono" aria-label="Fotos em preto e branco" aria-pressed="false"><span class="pt">P&amp;B</span><span class="en" lang="en-GB">B&amp;W</span></button>
     <button class="btn" data-play aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><b><span class="pt">Ouvir</span><span class="en" lang="en-GB">Play</span></b></button>
   </div>
 </header>
+<dialog id="menu-p" aria-label="Menu">
+  <div class="mp-in">
+    <button class="chip mp-x" aria-label="Fechar">✕</button>
+    <p class="mp-t"><span class="pt">Neste site</span><span class="en" lang="en-GB">On this site</span></p>
+    <nav class="mp-l" aria-label="Neste site">
+      <a href="#missao"><span class="pt">A missão</span><span class="en" lang="en-GB">Mission</span></a>
+      <a href="#fios"><span class="pt">Os fios</span><span class="en" lang="en-GB">Threads</span></a>
+      <a href="poesias.html" target="_blank" rel="noopener"><span class="pt">Poesias</span><span class="en" lang="en-GB">Poems</span></a>
+      <a href="#release"><span class="pt">Release</span><span class="en" lang="en-GB">Press</span></a>
+      <a href="#musica"><span class="pt">Música</span><span class="en" lang="en-GB">Music</span></a>
+      <a href="#livro"><span class="pt">O livro</span><span class="en" lang="en-GB">The book</span></a>
+      <a href="impacto.html"><span class="pt">O impacto</span><span class="en" lang="en-GB">The impact</span></a>
+      <a href="#contato"><span class="pt">Contato</span><span class="en" lang="en-GB">Contact</span></a>
+    </nav>
+    <p class="mp-t"><span class="pt">Plataformas</span><span class="en" lang="en-GB">Platforms</span></p>
+    <nav class="mp-l" aria-label="Plataformas">
+      <a href="https://dissandro4.github.io/tecelagem-metodologia-13/" target="_blank" rel="noopener"><span class="pt">Metodologia dos 13</span><span class="en" lang="en-GB">Method of the 13</span><small><span class="pt">Educação e investigação</span><span class="en" lang="en-GB">Education and research</span></small></a>
+      <a href="https://dissandro4.github.io/tecelagem-metodologia-13/#acervo" target="_blank" rel="noopener"><span class="pt">Acervo cultural</span><span class="en" lang="en-GB">Cultural archive</span><small><span class="pt">Literatura, música e arte</span><span class="en" lang="en-GB">Literature, music and art</span></small></a>
+      <a href="https://auritrama-atlas-ta.dissandro.chatgpt.site/" target="_blank" rel="noopener">Auritrama Atlas<small><span class="pt">Oportunidades e captação</span><span class="en" lang="en-GB">Opportunities and funding</span></small></a>
+      <a href="ecossistema/" target="_blank" rel="noopener"><span class="pt">O ecossistema</span><span class="en" lang="en-GB">The ecosystem</span><small><span class="pt">Apresentação institucional</span><span class="en" lang="en-GB">Institutional overview</span></small></a>
+      <a href="guia/" target="_blank" rel="noopener"><span class="pt">Guia</span><span class="en" lang="en-GB">Guide</span><small><span class="pt">Como as partes se encaixam</span><span class="en" lang="en-GB">How the parts fit together</span></small></a>
+    </nav>
+  </div>
+</dialog>
 <dialog id="zoom" aria-label="Imagem ampliada"><img alt=""><button class="chip" aria-label="Fechar">✕</button></dialog>
 
 <main id="top">
@@ -810,6 +846,17 @@ size();still?requestAnimationFrame(draw):start();
 addEventListener('resize',()=>{size();if(still)requestAnimationFrame(draw)});
 new IntersectionObserver(([e])=>{seen=e.isIntersecting;seen?start():run=false}).observe(cv);
 $('.hero').addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+})();
+</script>
+<script>
+(function(){var b=document.getElementById('menu'),d=document.getElementById('menu-p');if(!b||!d)return;
+function abre(){if(d.showModal){d.showModal()}else{d.setAttribute('open','')}b.setAttribute('aria-expanded','true')}
+function fecha(){if(d.close){d.close()}else{d.removeAttribute('open')}b.setAttribute('aria-expanded','false')}
+b.addEventListener('click',abre);
+d.querySelector('.mp-x').addEventListener('click',fecha);
+d.addEventListener('click',function(e){if(e.target===d)fecha()});
+d.addEventListener('close',function(){b.setAttribute('aria-expanded','false')});
+d.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){fecha()})});
 })();
 </script>
 </body>
